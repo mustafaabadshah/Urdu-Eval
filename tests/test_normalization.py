@@ -8,6 +8,7 @@ from urdu_eval.normalization import (
     normalize_roman_urdu,
     normalize_urdu,
     normalize_whitespace,
+    normalize_with_profile,
     remove_diacritics,
 )
 
@@ -62,6 +63,13 @@ def test_normalize_roman_urdu() -> None:
     raw = "Shukriyaaa! Booohat acha..."
     norm = normalize_roman_urdu(raw, lower=True, remove_punct=True, collapse_vowels=True)
     assert norm == "shukriya bohat acha"
+
+
+def test_roman_urdu_profiles_preserve_consonant_elongation() -> None:
+    """Only the phonetic profile collapses runs of three or more identical vowels."""
+    raw = "Booohat, bohhht!"
+    assert normalize_with_profile(raw, "roman_urdu_strict") == "booohat bohhht"
+    assert normalize_with_profile(raw, "roman_urdu_phonetic") == "bohat bohhht"
 
 
 def test_are_roman_urdu_variants() -> None:

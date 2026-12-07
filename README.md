@@ -273,7 +273,7 @@ urdu-eval run --benchmark urdu-qa --provider ollama --model llama3.1 --normaliza
 | **Conservative** *(Default)* | `--normalization conservative` | NFC Unicode, Keheh (`ك` $\to$ `ک`), Choti Yeh (`ي` $\to$ `ی`), aerab stripping. **Preserves `ة`, digits, and aspiration `ھ`** | Scientific benchmarks, Academic papers |
 | **Standard** | `--normalization standard` | Conservative + Arabic Heh (`ه` $\to$ `ہ`), Eastern Arabic digit conversion (`۰-۹` $\to$ `0-9`), punctuation harmonization | Practical application testing |
 | **Roman Urdu (Strict)** | `--normalization roman_urdu_strict` | Lowercasing, whitespace collapse, punctuation stripping; zero letter mutation | Formal Roman Urdu evaluation |
-| **Roman Urdu (Phonetic)** | `--normalization roman_urdu_phonetic` | Strict + safe 3+ repeated vowel elongation collapse (`"bohhht"` $\to$ `"boht"`), diagnostic cluster checking | Chatbot and informal social text |
+| **Roman Urdu (Phonetic)** | `--normalization roman_urdu_phonetic` | Strict + collapse runs of 3 or more identical vowels (e.g. `booohat` → `bohat`); repeated consonants are preserved | Chatbot and informal social text |
 
 ### Raw vs. Normalized Metrics Side-by-Side
 UrduEval reports unnormalized raw exact match alongside normalized metrics, ensuring complete transparency:
